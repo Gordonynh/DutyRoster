@@ -566,10 +566,29 @@ public partial class DutyScheduleEditor : UserControl, INotifyPropertyChanged
         }
 
         // 只展开确认条，不直接写盘：保存会重写整个文件，必须先让用户知道。
+        Raise(nameof(SaveConfirmText));
         IsConfirmingSave = true;
     }
 
     private void OnCancelSave(object? sender, RoutedEventArgs e) => IsConfirmingSave = false;
+
+    /// <summary>
+    /// 保存确认条的说明。现在的文件里有解析时跳过的行，就把这件事放在最前面说：
+    /// 编辑器只认得读懂了的内容，那些行保存后会从文件里消失（只剩 .bak 里那一份）。
+    /// </summary>
+    public string SaveConfirmText
+    {
+        get
+        {
+            const string common = "会按现在这份编辑结果重新生成文件：手写的注释、空行和排版会丢失，" +
+                                  "内容相同的连续星期会合并成「周一~周五」这样的写法。原文件会先备份成「值日表.txt.bak」。确定要继续吗？";
+            var warnings = _service?.Schedule.Warnings.Count ?? 0;
+            return warnings == 0
+                ? common
+                : $"注意：现在的值日表文件有 {warnings} 条解析提示（见设置页），其中被跳过的行编辑器里没有，" +
+                  "保存后它们会从文件里消失。" + common;
+        }
+    }
 
     private void OnConfirmSave(object? sender, RoutedEventArgs e)
     {

@@ -25,7 +25,8 @@ namespace ClassIsland.DutyRoster.Views;
 /// <b>它会吃掉点击</b>——和值日卡片浮窗刚好相反。这是刻意的：整屏窗口如果点击穿透，
 /// 老师想关掉它就只能等，反而更烦人。关掉它的方式按设置走：
 /// 点了「点击空白处或按任意键关闭」就点哪都关、按哪个键都关，右上角按钮单独一个开关；
-/// 两项都没勾时不响应任何用户操作，<b>但 Esc 永远有效</b>——应用卡死时总得有条路退出来。
+/// 两项都没勾时不响应点击和按键，但仍画右上角关闭按钮（没有键盘的大屏上 Esc 用不了），
+/// <b>Esc 也永远有效</b>——应用卡死时总得有条路退出来。
 /// </remarks>
 internal class DutySweepWindow : Window
 {
@@ -233,7 +234,10 @@ internal class DutySweepWindow : Window
     /// </remarks>
     private Button? BuildCloseButton(DutySettings settings, Color ink)
     {
-        if (!settings.CanCloseByButton)
+        // 整屏窗口挡住了整块屏幕又压着置顶，两种关闭方式都没勾时只剩 Esc，
+        // 而教室大屏常常没有键盘，时间段提醒会把老师锁在外面直到时段结束。
+        // 所以整屏这一种，没有任何手动关闭方式时仍然画出关闭按钮。
+        if (!settings.CanCloseByButton && settings.CanCloseByUser)
         {
             return null;
         }

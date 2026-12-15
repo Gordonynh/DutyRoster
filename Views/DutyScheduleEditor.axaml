@@ -117,7 +117,7 @@
 
                     <controls:InfoBar Severity="Warning"
                                       Title="保存会重写整个值日表文件"
-                                      Message="会按现在这份编辑结果重新生成文件：手写的注释、空行和排版会丢失，内容相同的连续星期会合并成「周一~周五」这样的写法。原文件会先备份成「值日表.txt.bak」。确定要继续吗？"
+                                      Message="{Binding SaveConfirmText}"
                                       IsOpen="{Binding IsConfirmingSave}"
                                       IsClosable="False">
                         <controls:InfoBar.ActionButton>
