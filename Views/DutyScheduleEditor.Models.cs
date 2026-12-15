@@ -190,7 +190,7 @@ public sealed partial class DutySlotRow : ObservableObject
         {
             var raw = i < peopleGroups.Count ? peopleGroups[i] : peopleGroups[0];
             var people = raw
-                .Split([' ', '\t', '\u3000', '、', ',', '，', '/'], StringSplitOptions.RemoveEmptyEntries)
+                .Split(new[] { ' ', '\t', '\u3000', '、', ',', '，', '/' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => x.Trim())
                 .Where(x => x.Length > 0)
                 .ToList();
@@ -207,7 +207,7 @@ public sealed partial class DutySlotRow : ObservableObject
     }
 
     private static List<string> Split(string text) => (text ?? string.Empty)
-        .Split([';', '；'], StringSplitOptions.RemoveEmptyEntries)
+        .Split(new[] { ';', '；' }, StringSplitOptions.RemoveEmptyEntries)
         .Select(x => x.Trim())
         .Where(x => x.Length > 0)
         .ToList();

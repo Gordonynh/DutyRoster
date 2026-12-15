@@ -253,7 +253,7 @@ public static class DutyRosterParser
     /// <returns>认不出任何星期时返回 <c>null</c>，表示这行不是星期行。</returns>
     private static List<DayOfWeek>? TryParseWeekdays(string line)
     {
-        var tokens = line.Split([' ', '\t', '、', ',', '，'], StringSplitOptions.RemoveEmptyEntries);
+        var tokens = line.Split(new[] { ' ', '\t', '、', ',', '，' }, StringSplitOptions.RemoveEmptyEntries);
         if (tokens.Length == 0)
         {
             return null;
@@ -262,7 +262,7 @@ public static class DutyRosterParser
         var result = new List<DayOfWeek>();
         foreach (var token in tokens)
         {
-            var parts = token.Split(['~', '～', '-', '–', '—', '至'], StringSplitOptions.RemoveEmptyEntries);
+            var parts = token.Split(new[] { '~', '～', '-', '–', '—', '至' }, StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length == 2 &&
                 WeekdayNames.TryGetValue(parts[0].Trim(), out var from) &&
                 WeekdayNames.TryGetValue(parts[1].Trim(), out var to))
@@ -300,7 +300,7 @@ public static class DutyRosterParser
     private static List<DutyItem> ParseItems(string body, int lineNumber, List<string> warnings)
     {
         var items = new List<DutyItem>();
-        foreach (var chunk in body.Split([';', '；'], StringSplitOptions.RemoveEmptyEntries))
+        foreach (var chunk in body.Split(new[] { ';', '；' }, StringSplitOptions.RemoveEmptyEntries))
         {
             var piece = chunk.Trim();
             if (piece.Length == 0)
@@ -317,7 +317,7 @@ public static class DutyRosterParser
 
             var project = piece[..sep].Trim();
             var people = piece[(sep + 1)..]
-                .Split([' ', '\t', '、', ',', '，', '/'], StringSplitOptions.RemoveEmptyEntries)
+                .Split(new[] { ' ', '\t', '、', ',', '，', '/' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => x.Trim())
                 .Where(x => x.Length > 0)
                 .ToList();
